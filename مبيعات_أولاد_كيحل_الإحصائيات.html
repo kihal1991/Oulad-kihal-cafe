@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101827">
+<title>مبيعات مقهى أولاد كيحل</title>
+<style>
+:root{--bg:#0d1422;--panel:#172235;--panel2:#202f46;--text:#f5f7fb;--muted:#a9b7ca;--gold:#f5bd55;--green:#35c78a;--red:#ff6878;--blue:#6da9ff;--line:#31435d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#1c2b42 0,#0d1422 52%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding:14px;min-height:100vh}
+.wrap{max-width:1100px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.brand h1{font-size:22px;margin:0}.brand p{margin:4px 0;color:var(--muted);font-size:12px}.clock{background:#111d2e;border:1px solid var(--line);padding:9px 13px;border-radius:14px;color:var(--gold);font-weight:700}
+.tabs{display:flex;gap:8px;overflow:auto;padding:5px 2px 12px}.tab{white-space:nowrap;border:1px solid var(--line);background:#172235;color:var(--text);padding:10px 14px;border-radius:12px;font-weight:700}.tab.active{background:linear-gradient(145deg,#f7cb78,#c98728);color:#21170a;border:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.stat{background:linear-gradient(145deg,#1b2a40,#121d2d);border:1px solid var(--line);border-radius:16px;padding:12px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:20px;margin-top:5px;color:var(--gold)}
+.panel{background:rgba(23,34,53,.96);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px;box-shadow:0 12px 30px #0003}.panel h2{font-size:17px;margin:0 0 12px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.categories{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.cat{background:#25364e;color:#dce7f5;border:1px solid #405674;border-radius:20px;padding:8px 13px}.cat.active{background:#f3bd59;color:#241a0a;border-color:#f3bd59;font-weight:800}
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(135px,1fr));gap:12px}
+.product{border:1px solid #3b506c;border-radius:17px;padding:9px;background:linear-gradient(145deg,#2b3d56,#172438);box-shadow:0 6px 0 #0b1220,0 10px 18px #0004;min-height:170px;display:flex;flex-direction:column;align-items:stretch;transition:transform .08s,box-shadow .08s;cursor:pointer;user-select:none}
+.product:active{transform:translateY(4px);box-shadow:0 2px 0 #0b1220,0 5px 10px #0004}
+.product img{width:100%;height:92px;object-fit:cover;border-radius:11px;background:#101a29}.placeholder{height:92px;border-radius:11px;background:linear-gradient(135deg,#314761,#18263a);display:grid;place-items:center;font-size:38px}
+.product b{font-size:14px;margin:7px 2px 2px}.product span{color:var(--gold);font-weight:800;font-size:14px;margin:0 2px}
+.product em{font-size:10px;color:#b7c6d8;font-style:normal;margin:3px 2px}
+button,input,select{font:inherit}button{cursor:pointer}.btn{border:0;border-radius:11px;padding:10px 13px;font-weight:750;background:#30445f;color:white}.btn.gold{background:linear-gradient(145deg,#ffd37d,#d89532);color:#241809}.btn.green{background:#177e5a}.btn.red{background:#923848}.btn.blue{background:#285b9c}.btn.small{padding:6px 9px;font-size:12px}
+.actions{display:flex;gap:7px;flex-wrap:wrap}.muted{color:var(--muted);font-size:12px}
+input,select{width:100%;background:#0f1a2a;border:1px solid #3b506c;border-radius:10px;color:white;padding:10px;min-width:0}
+label{display:block;font-size:12px;color:#c3cfdd;margin-bottom:5px}.field{margin-bottom:10px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 6px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--gold)}.scroll{overflow:auto}
+.hidden{display:none!important}.notice{background:#102b29;border:1px solid #246b59;color:#a9f2d7;padding:10px;border-radius:12px;font-size:12px;margin-bottom:12px}
+.cartrow{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:12px 4px}.cartname{font-weight:800;font-size:15px}.cartprice{color:var(--gold);font-weight:800;white-space:nowrap}
+.total{font-size:22px;color:var(--gold);font-weight:900}
+.empty{text-align:center;color:var(--muted);padding:25px 8px}
+footer{text-align:center;color:#7f91a8;font-size:11px;padding:8px}
+@media(max-width:650px){body{padding:10px}.stats{grid-template-columns:repeat(2,1fr)}.brand h1{font-size:19px}.formgrid{grid-template-columns:1fr}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.stat strong{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><h1>☕ مقهى أولاد كيحل</h1><p>نظام البيع والمخزون والأرباح — يعمل دون إنترنت</p></div><div class="clock" id="clock">--:--</div></header>
+<div class="stats">
+ <div class="stat"><small>مبيعات اليوم</small><strong id="sSales">0 دج</strong></div>
+ <div class="stat"><small>ربح اليوم التقديري</small><strong id="sProfit">0 دج</strong></div>
+ <div class="stat"><small>عدد العمليات</small><strong id="sCount">0</strong></div>
+ <div class="stat"><small>المصاريف اليوم</small><strong id="sExpenses">0 دج</strong></div>
+</div>
+<nav class="tabs">
+ <button class="tab active" data-page="sell">نقطة البيع</button><button class="tab" data-page="products">المنتوجات والأسعار</button><button class="tab" data-page="stock">مخزن المنتجات</button><button class="tab" data-page="expenses">المصاريف</button><button class="tab" data-page="reports">التقارير ونهاية اليوم</button>
+</nav>
+<div id="page-sell" class="page">
+ <div class="panel"><div class="sectionhead"><h2>🛒 نقطة البيع</h2><span class="muted">اضغط على المنتوج لإضافته إلى الفاتورة</span></div>
+ <div class="categories" id="sellCats"></div><div class="products" id="productGrid"></div></div>
+ <div class="panel"><div class="sectionhead"><h2>الفاتورة الحالية</h2><button class="btn small red" id="clearCart">إفراغ الفاتورة</button></div><div id="cart"></div>
+ <div class="sectionhead" style="margin-top:12px"><span>المجموع</span><span class="total" id="cartTotal">0 دج</span></div>
+ <div class="actions" style="margin-top:12px"><button class="btn gold" id="completeSale">تأكيد البيع وحفظه</button></div></div>
+</div>
+<div id="page-products" class="page hidden">
+ <div class="panel"><h2>➕ إضافة / تعديل منتوج</h2><div class="formgrid">
+ <div class="field"><label>اسم المنتوج</label><input id="pName" placeholder="مثال: قهوة"></div>
+ <div class="field"><label>القسم</label><select id="pCat"><option>مشروبات ساخنة</option><option>مشروبات باردة</option><option>حلويات</option></select></div>
+ <div class="field"><label>سعر الشراء للوحدة (دج)</label><input id="pBuy" type="number" min="0" step="0.01" placeholder="0"></div>
+ <div class="field"><label>سعر البيع (دج)</label><input id="pSell" type="number" min="0" step="0.01" placeholder="0"></div>
+ <div class="field"><label>الكمية المتوفرة عند إضافة المنتوج (اختياري)</label><input id="pStock" type="number" min="0" step="1" placeholder="اتركها فارغة إذا لا تريد متابعة المخزون"></div>
+ <div class="field"><label>صورة المنتوج من الهاتف</label><input id="pImage" type="file" accept="image/*"></div>
+ <div class="field"><label>أو رمز مؤقت عند عدم وجود صورة</label><select id="pEmoji"><option value="☕">☕ قهوة</option><option value="🥛">🥛 حليب</option><option value="🍵">🍵 شاي</option><option value="🧃">🧃 عصير</option><option value="🥤">🥤 مشروب</option><option value="💧">💧 ماء</option><option value="🍰">🍰 حلوى</option><option value="🍫">🍫 شوكولاتة</option><option value="🍽️">🍽️ أخرى</option></select></div>
+ </div><div class="actions"><button class="btn gold" id="saveProduct">حفظ المنتوج</button><button class="btn" id="cancelEdit">إلغاء التعديل</button></div><p class="muted">الصورة المختارة تُحفظ داخل قاعدة بيانات الهاتف، ولا تعتمد على رابط مؤقت.</p></div>
+ <div class="panel"><h2>قائمة المنتوجات</h2><div class="scroll"><table><thead><tr><th>المنتوج</th><th>القسم</th><th>شراء</th><th>بيع</th><th>المتبقي</th><th>الربح/وحدة</th><th>إجراء</th></tr></thead><tbody id="productsTable"></tbody></table></div></div>
+</div>
+<div id="page-stock" class="page hidden">
+ <div class="panel"><div class="sectionhead"><h2>📦 مخزن المنتجات</h2><span class="muted">الكمية تنقص تلقائياً عند تأكيد البيع</span></div>
+ <div class="stats" style="margin-top:10px"><div class="stat"><small>منتوجات تتابع مخزونها</small><strong id="stockTracked">0</strong></div><div class="stat"><small>منتوجات نفدت</small><strong id="stockEmpty">0</strong></div><div class="stat"><small>منتوجات قاربت على النفاد</small><strong id="stockLow">0</strong></div><div class="stat"><small>مجموع القطع المتبقية</small><strong id="stockTotal">0</strong></div></div>
+ <div class="scroll"><table><thead><tr><th>المنتوج</th><th>الكمية المتبقية</th><th>إضافة كمية جديدة</th><th>إجراء</th></tr></thead><tbody id="stockTable"></tbody></table></div>
+ <p class="muted">أضف الكمية التي اشتريتها حديثاً في خانة الإضافة ثم اضغط «إضافة للمخزون». المنتوجات التي لم تحدد لها كمية تظهر «غير محدد» ولا ينقص مخزونها عند البيع.</p></div>
+</div>
+<div id="page-expenses" class="page hidden">
+ <div class="panel"><h2>💸 تسجيل مصروف</h2><div class="formgrid"><div class="field"><label>بيان المصروف</label><input id="eName" placeholder="مثال: شراء سكر"></div><div class="field"><label>المبلغ (دج)</label><input id="eAmount" type="number" min="0" step="0.01" placeholder="0"></div></div><button class="btn gold" id="addExpense">حفظ المصروف</button></div>
+ <div class="panel"><h2>مصروفات اليوم</h2><div class="scroll"><table><thead><tr><th>البيان</th><th>المبلغ</th><th>الوقت</th><th>إجراء</th></tr></thead><tbody id="expensesTable"></tbody></table></div></div>
+</div>
+<div id="page-reports" class="page hidden">
+ <div class="panel"><h2>📊 تقرير اليوم</h2><div id="reportSummary"></div><div class="actions" style="margin-top:12px"><button class="btn gold" id="closeDay">حفظ / إغلاق اليوم الآن</button><button class="btn blue" id="exportData">تصدير نسخة احتياطية</button><label class="btn" style="display:inline-block">استيراد نسخة<input id="importData" type="file" accept="application/json" hidden></label></div><p class="muted">يُحفظ اليوم تلقائياً عند تغيّر البيانات، كما يُنشأ سجل إغلاق تلقائي عند دخول يوم جديد بعد منتصف الليل.</p></div>
+ <div class="panel"><h2>سجل الأيام المغلقة</h2><div class="scroll"><table><thead><tr><th>التاريخ</th><th>المبيعات</th><th>الربح التقديري</th><th>المصاريف</th><th>الصافي</th></tr></thead><tbody id="daysTable"></tbody></table></div></div>
+</div>
+<footer>بياناتك محفوظة محلياً على هذا الهاتف والمتصفح. احتفظ بنسخة احتياطية دورياً.</footer>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), money=n=>(Number(n)||0).toLocaleString('fr-FR',{maximumFractionDigits:2})+' دج', today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let db, products=[], sales=[], expenses=[], days=[], cart={}, editing=null, activeCat='الكل', currentDay=today();
+const DB_NAME='oulad_kihal_cafe_db', STORE='images';
+function openDB(){return new Promise((resolve,reject)=>{let r=indexedDB.open(DB_NAME,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>{db=r.result;resolve(db)};r.onerror=()=>reject(r.error)})}
+function imagePut(id,data){return new Promise((res,rej)=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).put(data,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}
+function imageGet(id){return new Promise(res=>{let t=db.transaction(STORE,'readonly'),r=t.objectStore(STORE).get(id);r.onsuccess=()=>res(r.result||null);r.onerror=()=>res(null)})}
+function imageDelete(id){return new Promise(res=>{let t=db.transaction(STORE,'readwrite');t.objectStore(STORE).delete(id);t.oncomplete=res;t.onerror=res})}
+function save(){localStorage.setItem('okCafeData',JSON.stringify({products,sales,expenses,days,currentDay}));renderStats()}
+function load(){try{let x=JSON.parse(localStorage.getItem('okCafeData')||'{}');products=x.products||[];sales=x.sales||[];expenses=x.expenses||[];days=x.days||[];currentDay=x.currentDay||today()}catch(e){}}
+function haptic(){if(navigator.vibrate)navigator.vibrate(22)}
+function daySales(day=today()){return sales.filter(x=>x.day===day)}
+function dayExpenses(day=today()){return expenses.filter(x=>x.day===day)}
+function totals(day=today()){let ss=daySales(day),ee=dayExpenses(day);return {sales:ss.reduce((a,x)=>a+x.total,0),profit:ss.reduce((a,x)=>a+x.profit,0),count:ss.length,expenses:ee.reduce((a,x)=>a+x.amount,0)}}
+function renderStats(){const d=today();const t=totals(d);$('sSales').textContent=money(t.sales);$('sProfit').textContent=money(t.profit);$('sCount').textContent=String(t.count);$('sExpenses').textContent=money(t.expenses)}
+function tabs(){document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.page').forEach(x=>x.classList.add('hidden'));$('page-'+b.dataset.page).classList.remove('hidden');renderAll()})}
+function renderCats(){let cats=['الكل','مشروبات ساخنة','مشروبات باردة','حلويات'];$('sellCats').innerHTML=cats.map(c=>`<button class="cat ${activeCat===c?'active':''}" data-cat="${c}">${c}</button>`).join('');$('sellCats').querySelectorAll('button').forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;renderSell()})}
+async function renderSell(){renderCats();let list=products.filter(p=>activeCat==='الكل'||p.cat===activeCat);let html='';for(let p of list){let src=p.imageId?await imageGet(p.imageId):null;html+=`<div class="product" data-id="${p.id}">${src?`<img src="${src}" alt="">`:`<div class="placeholder">${p.emoji||'🍽️'}</div>`}<b>${esc(p.name)}</b><span>${money(p.sell)}</span><em>${Number.isFinite(p.stock)?`المتبقي: ${p.stock} قطعة`:`اضغط للإضافة`}</em></div>`}$('productGrid').innerHTML=html||'<div class="empty">لا توجد منتوجات في هذا القسم. أضف المنتوجات من صفحة المنتوجات والأسعار.</div>';$('productGrid').querySelectorAll('.product').forEach(el=>el.onclick=()=>{haptic();let id=el.dataset.id;cart[id]=(cart[id]||0)+1;renderCart()});renderCart()}
+function renderCart(){let entries=Object.entries(cart).filter(([id,q])=>q>0);let total=0;$('cart').innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id===id);if(!p)return '';total+=p.sell*q;return `<div class="cartrow"><span class="cartname">${esc(p.name)}</span><span class="cartprice">${money(p.sell*q)}</span></div>`}).join(''):'<div class="empty">الفاتورة فارغة</div>';$('cartTotal').textContent=money(total)}
+$('clearCart').onclick=()=>{cart={};renderCart()};
+$('completeSale').onclick=()=>{const saleDay=today();let items=Object.entries(cart).map(([id,q])=>({p:products.find(p=>p.id===id),q})).filter(x=>x.p);if(!items.length){alert('الفاتورة فارغة');return}let shortage=items.find(x=>Number.isFinite(x.p.stock)&&x.q>x.p.stock);if(shortage){alert('الكمية المطلوبة من '+shortage.p.name+' أكبر من المتبقي في المخزن ('+shortage.p.stock+')');return}let total=items.reduce((a,x)=>a+x.p.sell*x.q,0),profit=items.reduce((a,x)=>a+(x.p.sell-x.p.buy)*x.q,0);items.forEach(x=>{if(Number.isFinite(x.p.stock))x.p.stock-=x.q});sales.push({id:Date.now().toString(),day:saleDay,time:new Date().toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'}),items:items.map(x=>({name:x.p.name,q:x.q,sell:x.p.sell,buy:x.p.buy})),total,profit});cart={};localStorage.setItem('okCafeData',JSON.stringify({products,sales,expenses,days,currentDay}));renderStats();renderAll();alert('تم حفظ عملية البيع بنجاح')};
+$('saveProduct').onclick=async()=>{let name=$('pName').value.trim(),cat=$('pCat').value,buy=Number($('pBuy').value),sell=Number($('pSell').value),stockText=$('pStock').value.trim(),stock=stockText===''?null:Math.max(0,Math.floor(Number(stockText)));if(stockText!==''&&!Number.isFinite(Number(stockText))){alert('أدخل كمية صحيحة');return}if(!name||$('pBuy').value===''||$('pSell').value===''||buy<0||sell<0){alert('أدخل اسم المنتوج وسعري الشراء والبيع بشكل صحيح');return}let p=editing?products.find(x=>x.id===editing):{id:'p'+Date.now(),imageId:null};p.name=name;p.cat=cat;p.buy=buy;p.sell=sell;p.stock=stock;p.emoji=$('pEmoji').value;let file=$('pImage').files[0];if(file){if(!file.type.startsWith('image/')){alert('اختر ملف صورة');return}let data=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)});if(!p.imageId)p.imageId='img'+p.id;await imagePut(p.imageId,data)}if(!editing)products.push(p);editing=null;clearProductForm();save();renderAll();alert('تم حفظ المنتوج والصورة على الهاتف')};
+function clearProductForm(){$('pName').value='';$('pBuy').value='';$('pSell').value='';$('pStock').value='';$('pImage').value='';$('pEmoji').value='☕';$('saveProduct').textContent='حفظ المنتوج'}
+$('cancelEdit').onclick=()=>{editing=null;clearProductForm()};
+function renderProducts(){$('productsTable').innerHTML=products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.cat)}</td><td>${money(p.buy)}</td><td>${money(p.sell)}</td><td>${Number.isFinite(p.stock)?p.stock+' قطعة':'غير محدد'}</td><td>${money(p.sell-p.buy)}</td><td><button class="btn small blue" data-edit="${p.id}">تعديل</button> <button class="btn small red" data-remove="${p.id}">حذف</button></td></tr>`).join('')||'<tr><td colspan="7" class="empty">لا توجد منتوجات بعد</td></tr>';$('productsTable').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>{let p=products.find(x=>x.id===b.dataset.edit);editing=p.id;$('pName').value=p.name;$('pCat').value=p.cat;$('pBuy').value=p.buy;$('pSell').value=p.sell;$('pStock').value=Number.isFinite(p.stock)?p.stock:'';$('pEmoji').value=p.emoji||'🍽️';$('saveProduct').textContent='حفظ التعديلات';window.scrollTo({top:0,behavior:'smooth'})});$('productsTable').querySelectorAll('[data-remove]').forEach(b=>b.onclick=async()=>{let p=products.find(x=>x.id===b.dataset.remove);if(confirm('هل تريد حذف '+p.name+'؟')){products=products.filter(x=>x.id!==p.id);if(p.imageId)await imageDelete(p.imageId);delete cart[p.id];save();renderAll()}})}
+$('addExpense').onclick=()=>{let name=$('eName').value.trim(),amount=Number($('eAmount').value);if(!name||$('eAmount').value===''||amount<=0){alert('أدخل بيان المصروف والمبلغ');return}expenses.push({id:Date.now().toString(),name,amount,day:today(),time:new Date().toLocaleTimeString('ar-DZ',{hour:'2-digit',minute:'2-digit'})});$('eName').value='';$('eAmount').value='';save();renderAll()};
+function renderStock(){let tracked=products.filter(p=>Number.isFinite(p.stock)),empty=tracked.filter(p=>p.stock<=0),low=tracked.filter(p=>p.stock>0&&p.stock<=5),total=tracked.reduce((a,p)=>a+p.stock,0);$('stockTracked').textContent=tracked.length;$('stockEmpty').textContent=empty.length;$('stockLow').textContent=low.length;$('stockTotal').textContent=total;$('stockTable').innerHTML=products.map(p=>`<tr><td><b>${esc(p.name)}</b><div class="muted">${esc(p.cat)}</div></td><td>${Number.isFinite(p.stock)?`<b style="color:${p.stock<=0?'var(--red)':p.stock<=5?'var(--gold)':'var(--green)'}">${p.stock} قطعة</b>`:'غير محدد'}</td><td><input type="number" min="1" step="1" placeholder="الكمية" data-restock="${p.id}" style="min-width:85px"></td><td><button class="btn small green" data-addstock="${p.id}">إضافة للمخزون</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">أضف المنتوجات أولاً من صفحة المنتوجات والأسعار</td></tr>';$('stockTable').querySelectorAll('[data-addstock]').forEach(b=>b.onclick=()=>{let id=b.dataset.addstock,input=$('stockTable').querySelector(`[data-restock="${id}"]`),n=Number(input.value),p=products.find(x=>x.id===id);if(!Number.isInteger(n)||n<=0){alert('أدخل كمية صحيحة أكبر من صفر');return}p.stock=(Number.isFinite(p.stock)?p.stock:0)+n;save();renderAll();alert('تمت إضافة الكمية إلى مخزون '+p.name)});}
+function renderExpenses(){let es=dayExpenses();$('expensesTable').innerHTML=es.map(e=>`<tr><td>${esc(e.name)}</td><td>${money(e.amount)}</td><td>${e.time}</td><td><button class="btn small red" data-expdel="${e.id}">حذف</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">لا توجد مصاريف اليوم</td></tr>';$('expensesTable').querySelectorAll('[data-expdel]').forEach(b=>b.onclick=()=>{if(confirm('حذف هذا المصروف؟')){expenses=expenses.filter(x=>x.id!==b.dataset.expdel);save();renderAll()}})}
+function renderReports(){let t=totals();$('reportSummary').innerHTML=`<div class="stats"><div class="stat"><small>إجمالي المبيعات</small><strong>${money(t.sales)}</strong></div><div class="stat"><small>الربح قبل المصاريف</small><strong>${money(t.profit)}</strong></div><div class="stat"><small>المصاريف</small><strong>${money(t.expenses)}</strong></div><div class="stat"><small>الصافي التقديري</small><strong>${money(t.profit-t.expenses)}</strong></div></div><p class="muted">عدد عمليات البيع: ${t.count} — التاريخ: ${today()}</p>`;$('daysTable').innerHTML=days.slice().reverse().map(d=>`<tr><td>${d.day}</td><td>${money(d.sales)}</td><td>${money(d.profit)}</td><td>${money(d.expenses)}</td><td>${money(d.profit-d.expenses)}</td></tr>`).join('')||'<tr><td colspan="5" class="empty">لا توجد أيام مغلقة بعد</td></tr>'}
+function closeDay(day=today()){if(days.some(d=>d.day===day))return;let t=totals(day);days.push({day,...t});save()}
+$('closeDay').onclick=()=>{closeDay();renderAll();alert('تم حفظ ملخص اليوم')};
+$('exportData').onclick=()=>{let data={products,sales,expenses,days,currentDay};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='نسخة-احتياطية-مقهى-اولاد-كيحل-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)};
+$('importData').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.products)||!Array.isArray(x.sales))throw 0;if(!confirm('سيتم استبدال البيانات الحالية بمحتوى النسخة الاحتياطية. متابعة؟'))return;products=x.products; sales=x.sales;expenses=x.expenses||[];days=x.days||[];save();renderAll();alert('تم استيراد البيانات')}catch(err){alert('ملف النسخة الاحتياطية غير صالح')}e.target.value=''};
+function renderAll(){renderStats();renderSell();renderProducts();renderStock();renderExpenses();renderReports()}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function tick(){$('clock').textContent=new Date().toLocaleString('ar-DZ',{weekday:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});let now=today();if(now!==currentDay){closeDay(currentDay);currentDay=now;save();renderAll()}}
+(async()=>{try{await openDB()}catch(e){alert('تعذر تشغيل التخزين المحلي للصور. جرّب فتح الملف في Chrome.')}load();if(currentDay!==today()){closeDay(currentDay);currentDay=today();save()}tabs();tick();setInterval(tick,1000);renderAll()})();
+})();
+</script>
+</body>
+</html>
